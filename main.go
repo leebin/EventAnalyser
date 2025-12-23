@@ -96,14 +96,12 @@ func searchFilesBySuffix(root, suffix string) error {
 // 保存文本到指定目录
 func saveTextToDir(dir, text string) error {
 	// 创建目录
-
 	err := os.MkdirAll(dir, 0755)
 	if err != nil {
 		return err
 	}
 	// 生成文件名
 	filePath := filepath.Join(dir, "output.txt")
-
 	// 写入文本
 	filer, err := os.OpenFile(filePath, os.O_APPEND|os.O_WRONLY|os.O_CREATE, 0644)
 	if err != nil {
@@ -119,8 +117,6 @@ func saveTextToDir(dir, text string) error {
 		}
 		fmt.Println("文本已保存到:", filePath)
 	}
-	// 写入内容
-
 	return nil
 }
 
@@ -133,7 +129,6 @@ func isscan(filePath string) {
 		return
 	}
 	defer file.Close()
-
 	// 创建扫描器
 	scanner := bufio.NewScanner(file)
 	// 按行读取
@@ -256,13 +251,10 @@ func main() {
 					}
 
 				}
-
 			}
-
 		}
 		saveTextToDir("./", userid)
 	}
-
 }
 func fileExists(filePath string) (bool, error) {
 	_, err := os.Stat(filePath)
