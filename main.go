@@ -75,7 +75,7 @@ func searchFilesBySuffix(root, suffix string) error {
 		}
 		// 检查文件后缀
 		if strings.HasSuffix(strings.ToLower(info.Name()), suffix) {
-
+			//判断上一层目录
 			if !strings.Contains(path, "diagnosis") {
 				fmt.Println("找到文件:", path)
 				fileNameWithoutExt := strings.TrimSuffix(info.Name(), filepath.Ext(info.Name()))
@@ -87,7 +87,6 @@ func searchFilesBySuffix(root, suffix string) error {
 				}
 			}
 			//saveTextToDir("./", filepath.Dir(path))
-			// 使用strings.TrimSuffix去除扩展名（如果存在）
 		}
 		return nil
 	})
