@@ -256,6 +256,8 @@ func main() {
 		saveTextToDir("./", userid)
 	}
 }
+
+// 非不存在错误，返回错误
 func fileExists(filePath string) (bool, error) {
 	_, err := os.Stat(filePath)
 	if err == nil {
@@ -264,5 +266,5 @@ func fileExists(filePath string) (bool, error) {
 	if os.IsNotExist(err) {
 		return false, nil
 	}
-	return false, err // 非不存在错误，返回错误
+	return false, err
 }
